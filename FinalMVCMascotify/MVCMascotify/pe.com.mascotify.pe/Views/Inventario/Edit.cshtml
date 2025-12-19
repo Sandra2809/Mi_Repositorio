@@ -1,0 +1,53 @@
+﻿@model pe.com.mascotify.pe.Models.Inventario
+
+@{
+    ViewBag.Title = "Ajustar Inventario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-warning bg-opacity-75 text-dark text-center py-4">
+                    <h3 class="mb-0 fw-bold"><i class="bi bi-sliders me-2"></i>Ajustar Stock</h3>
+                </div>
+
+                <div class="card-body p-5">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.Codigo)
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Producto</label>
+                            @Html.DropDownList("IdProducto", null, htmlAttributes: new { @class = "form-select bg-light", @disabled = "disabled" })
+                            @Html.HiddenFor(model => model.IdProducto)
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-success">Stock Actual</label>
+                                @Html.EditorFor(model => model.StockActual, new { htmlAttributes = new { @class = "form-control fw-bold border-success", type = "number" } })
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-danger">Stock Mínimo</label>
+                                @Html.EditorFor(model => model.StockMinimo, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Ubicación</label>
+                            @Html.EditorFor(model => model.UbicacionPasillo, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+
+                        <div class="d-grid gap-2 mt-5">
+                            <button type="submit" class="btn btn-warning btn-lg rounded-pill shadow-sm text-dark fw-bold">Guardar Ajuste</button>
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary rounded-pill">Cancelar</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

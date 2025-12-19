@@ -1,0 +1,98 @@
+﻿@model pe.com.mascotify.pe.Models.Inventario
+
+@{
+    ViewBag.Title = "Habilitar Inventario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-success text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="bi bi-box-seam-fill me-2"></i> Reactivar Inventario
+                    </h3>
+                </div>
+
+                <div class="card-body p-5">
+
+                    <div class="text-center mb-4">
+                        <h4 class="fw-bold text-secondary">¿Habilitar control de stock?</h4>
+                        <p class="text-muted">El producto volverá a estar disponible para movimientos y ventas.</p>
+                    </div>
+
+                    <div class="card mb-4 border shadow-sm bg-light">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-white text-success border border-success border-opacity-25 rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 70px; height: 70px;">
+                                    <i class="bi bi-boxes fs-2"></i>
+                                </div>
+                            </div>
+
+                            <div class="flex-grow-1 ms-3">
+                                <h5 class="fw-bold text-dark mb-1">
+                                    @Html.DisplayFor(model => model.Producto.Nombre)
+                                </h5>
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark border border-secondary">
+                                        <i class="bi bi-geo-alt-fill me-1 text-muted"></i>
+                                        @Html.DisplayFor(model => model.UbicacionPasillo)
+                                    </span>
+                                </div>
+
+                                <div class="d-flex align-items-center mt-2 small">
+                                    <span class="badge bg-secondary opacity-50">Bloqueado</span>
+                                    <i class="bi bi-arrow-right mx-2 text-muted"></i>
+                                    <span class="badge bg-success shadow-sm">Disponible</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-4">
+                        <div class="col-6">
+                            <div class="border rounded p-2 text-center bg-white">
+                                <small class="text-muted d-block">Stock Actual</small>
+                                <span class="fw-bold text-dark">@Html.DisplayFor(model => model.StockActual)</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded p-2 text-center bg-white">
+                                <small class="text-muted d-block">Stock Mínimo</small>
+                                <span class="fw-bold text-secondary">@Html.DisplayFor(model => model.StockMinimo)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success d-flex align-items-center mb-4 bg-opacity-10 border-success" role="alert">
+                        <i class="bi bi-check-circle-fill me-3 fs-4 text-success"></i>
+                        <div class="small text-success fw-bold lh-sm">
+                            Al confirmar, el sistema validará este stock para nuevas órdenes de venta.
+                        </div>
+                    </div>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="d-grid d-md-flex gap-3 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg flex-fill rounded-pill fw-bold shadow-sm">
+                                <i class="bi bi-unlock-fill me-2"></i> Confirmar
+                            </button>
+
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-lg flex-fill rounded-pill fw-bold">
+                                <i class="bi bi-x-lg me-2"></i> Cancelar
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                <div class="card-footer bg-white border-top-0 text-center py-3">
+                    <small class="text-muted fst-italic">Sistema Mascotify - Logística</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

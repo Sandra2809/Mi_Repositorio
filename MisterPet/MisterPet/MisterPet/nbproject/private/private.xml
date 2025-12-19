@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/src/java/pe/com/misterpet/controller/EmpleadoServlet.java</file>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/src/java/pe/com/misterpet/bd/Conexion.java</file>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/src/java/pe/com/misterpet/controller/RegistroCompraServlet.java</file>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/src/java/pe/com/misterpet/model/DetalleRegistroCompra.java</file>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/src/java/pe/com/misterpet/dao/RegistroCompraDAO.java</file>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/src/java/pe/com/misterpet/model/RegistroCompra.java</file>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/web/registrocompra/frmListarRegistroCompra.jsp</file>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/web/registrocompra/frmRegistroCompra.jsp</file>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/web/frmMenuPrincipal.jsp</file>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/src/java/pe/com/misterpet/dao/impl/ProveedorDAOImpl.java</file>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/src/java/pe/com/misterpet/dao/impl/RegistroCompraDAOImpl.java</file>
+            <file>file:/C:/Users/Sandra/OneDrive/Escritorio/MisterPet/MisterPet/MisterPet/web/index.jsp</file>
+        </group>
+    </open-files>
+</project-private>

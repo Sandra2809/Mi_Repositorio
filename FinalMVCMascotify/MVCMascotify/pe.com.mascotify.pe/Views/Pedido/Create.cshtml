@@ -1,0 +1,285 @@
+﻿@{
+    ViewBag.Title = "Registrar Venta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100">
+                <div class="card-header bg-gradient-primary text-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-person-lines-fill me-2"></i>Datos de Venta</h5>
+                </div>
+                <div class="card-body p-4">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Cliente</label>
+                        @Html.DropDownList("IdCliente", null, "Seleccione Cliente...", new { @class = "form-select form-select-lg", id = "cboCliente" })
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Método de Pago</label>
+                        @Html.DropDownList("MetodoPago", null, "Seleccione...", new { @class = "form-select", id = "cboMetodo" })
+                    </div>
+
+                    <hr class="text-muted opacity-25">
+
+                    <h5 class="text-muted small text-uppercase fw-bold mb-3">Agregar Producto</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label small">Producto</label>
+                        <select id="cboProducto" class="form-select">
+                            <option value="">Buscar producto...</option>
+
+                            @foreach (var item in (IEnumerable<SelectListItem>)ViewBag.Productos)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small">Stock</label>
+                            <input type="text" class="form-control bg-light" id="txtStock" readonly placeholder="0">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small">Precio</label>
+                            <input type="text" class="form-control bg-light fw-bold text-success" id="txtPrecio" readonly placeholder="S/. 0.00">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small">Cantidad</label>
+                        <input type="number" class="form-control" id="txtCantidad" value="1" min="1">
+                    </div>
+
+                    <div class="d-grid">
+                        <button class="btn btn-primary rounded-pill shadow-sm" type="button" id="btnAgregar">
+                            <i class="bi bi-cart-plus me-2"></i> Agregar al Pedido
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-bag-check me-2 text-primary"></i>Resumen del Pedido</h5>
+                    <span class="badge bg-light text-dark border">@DateTime.Now.ToString("dd/MM/yyyy")</span>
+                </div>
+
+                <div class="card-body p-0">
+                    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                        <table class="table table-hover align-middle mb-0" id="tablaDetalle">
+                            <thead class="bg-light sticky-top">
+                                <tr>
+                                    <th class="ps-4">Producto</th>
+                                    <th class="text-center">Cant.</th>
+                                    <th class="text-end">P. Unit.</th>
+                                    <th class="text-end">Subtotal</th>
+                                    <th class="text-end pe-4">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+
+                        <div id="msgVacio" class="text-center py-5">
+                            <i class="bi bi-basket text-muted display-4 opacity-25"></i>
+                            <p class="text-muted mt-2 small">El carrito está vacío</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light p-4 border-top">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <small class="text-muted d-block">Total a Pagar</small>
+                            <h2 class="fw-bold text-success mb-0" id="lblTotal">S/. 0.00</h2>
+                        </div>
+                        <button class="btn btn-success btn-lg px-5 rounded-pill shadow" id="btnProcesar">
+                            <i class="bi bi-check-circle-fill me-2"></i> Procesar Venta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Variables globales
+        let listaDetalles = [];
+
+        $(document).ready(function () {
+
+            // 1. EVENTO: Al seleccionar producto, buscar su data (Precio y Stock)
+            $("#cboProducto").change(function () {
+                var idProducto = $(this).val();
+
+                if (idProducto === "") {
+                    limpiarInputsProducto();
+                    return;
+                }
+
+                // Llamada AJAX al método GetProductoData del Controller
+                $.get("/Pedido/GetProductoData", { idProducto: idProducto }, function (data) {
+                    $("#txtPrecio").val(data.precio.toFixed(2));
+                    $("#txtStock").val(data.stock);
+                    $("#txtCantidad").val(1);
+                    $("#txtCantidad").focus();
+                });
+            });
+
+            // 2. EVENTO: Botón Agregar
+            $("#btnAgregar").click(function () {
+                // Validaciones simples
+                var idProd = $("#cboProducto").val();
+                var nombreProd = $("#cboProducto option:selected").text();
+                var precio = parseFloat($("#txtPrecio").val());
+                var stock = parseInt($("#txtStock").val());
+                var cantidad = parseInt($("#txtCantidad").val());
+
+                if (!idProd) {
+                    alert("Seleccione un producto");
+                    return;
+                }
+                if (cantidad < 1) {
+                    alert("La cantidad debe ser mayor a 0");
+                    return;
+                }
+                if (cantidad > stock) {
+                    alert("No hay suficiente stock. Disponible: " + stock);
+                    return;
+                }
+
+                // Verificar si ya existe en la lista
+                var existe = listaDetalles.find(x => x.IdProducto == idProd);
+                if (existe) {
+                    if (existe.Cantidad + cantidad > stock) {
+                        alert("La suma de cantidades supera el stock disponible.");
+                        return;
+                    }
+                    existe.Cantidad += cantidad;
+                } else {
+                    // Agregar nuevo objeto al array
+                    listaDetalles.push({
+                        IdProducto: idProd,
+                        Nombre: nombreProd.split('-')[0], // Limpiamos el nombre visual
+                        PrecioUnitario: precio,
+                        Cantidad: cantidad
+                    });
+                }
+
+                // Renderizar tabla
+                renderizarTabla();
+
+                // Reset inputs productos
+                $("#cboProducto").val("");
+                limpiarInputsProducto();
+            });
+
+            // 3. EVENTO: Botón Procesar Venta
+            $("#btnProcesar").click(function () {
+                var idCliente = $("#cboCliente").val();
+                var metodoPago = $("#cboMetodo").val();
+
+                if (!idCliente) {
+                    alert("Debe seleccionar un cliente.");
+                    return;
+                }
+                if (!metodoPago) {
+                    alert("Debe seleccionar un método de pago.");
+                    return;
+                }
+                if (listaDetalles.length === 0) {
+                    alert("El carrito está vacío.");
+                    return;
+                }
+
+                // Confirmación
+                if (!confirm("¿Está seguro de procesar la venta?")) return;
+
+                // Crear objeto ViewModel que espera el Controller
+                var ventaData = {
+                    IdCliente: idCliente,
+                    MetodoPago: metodoPago,
+                    Detalles: listaDetalles
+                };
+
+                // Enviar al servidor via AJAX
+                $.ajax({
+                    url: '/Pedido/Create',
+                    type: 'POST',
+                    data: JSON.stringify(ventaData),
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json',
+                    success: function (response) {
+                        if (response.exito) {
+                            alert(response.mensaje);
+                            window.location.href = "/Pedido/Index"; // Redirigir al historial
+                        } else {
+                            alert("Error: " + response.mensaje);
+                        }
+                    },
+                    error: function () {
+                        alert("Ocurrió un error al procesar la solicitud.");
+                    }
+                });
+            });
+        });
+
+        // Funciones Auxiliares
+        function limpiarInputsProducto() {
+            $("#txtPrecio").val("");
+            $("#txtStock").val("");
+            $("#txtCantidad").val(1);
+        }
+
+        function renderizarTabla() {
+            var tbody = $("#tablaDetalle tbody");
+            tbody.empty();
+            var total = 0;
+
+            if (listaDetalles.length > 0) {
+                $("#msgVacio").hide();
+                $("#tablaDetalle").show();
+            } else {
+                $("#msgVacio").show();
+                $("#tablaDetalle").hide();
+            }
+
+            $.each(listaDetalles, function (i, item) {
+                var subtotal = item.Cantidad * item.PrecioUnitario;
+                total += subtotal;
+
+                var fila = `
+                    <tr>
+                        <td class="ps-4 fw-bold text-dark">${item.Nombre}</td>
+                        <td class="text-center">${item.Cantidad}</td>
+                        <td class="text-end">S/. ${item.PrecioUnitario.toFixed(2)}</td>
+                        <td class="text-end fw-bold">S/. ${subtotal.toFixed(2)}</td>
+                        <td class="text-end pe-4">
+                            <button class="btn btn-sm btn-outline-danger border-0" onclick="eliminarItem(${i})">
+                                <i class="bi bi-trash3-fill"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.append(fila);
+            });
+
+            $("#lblTotal").text("S/. " + total.toFixed(2));
+        }
+
+        // Función global para poder llamarla desde el onclick del HTML generado
+        window.eliminarItem = function (index) {
+            listaDetalles.splice(index, 1);
+            renderizarTabla();
+        };
+    </script>
+}

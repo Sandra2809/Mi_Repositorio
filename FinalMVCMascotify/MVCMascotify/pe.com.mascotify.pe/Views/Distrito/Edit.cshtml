@@ -1,0 +1,82 @@
+﻿@model pe.com.mascotify.pe.Models.Distrito
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-gradient-primary text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">Editar Distrito</h3>
+                </div>
+
+                <div class="card-body p-5">
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.Codigo)
+
+                        <!-- Campo Nombre del Distrito (Nomdis) -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Nombre del Distrito</label>
+                            @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control form-control-lg", placeholder = "Nombre del distrito" } })
+                            @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger mt-1" })
+                        </div>
+
+                        <!-- Campo Estado con switch grande y texto dinámico -->
+                        <div class="mb-5">
+                            <label class="form-label fw-bold">Estado</label>
+                            <div class="form-check form-switch form-switch-lg d-flex align-items-center">
+                                @Html.CheckBoxFor(model => model.Estado, new { @class = "form-check-input", id = "estadoSwitch" })
+                                <label class="form-check-label ms-4 fw-bold" for="estadoSwitch" id="estadoLabel">
+                                    <i class="bi bi-check-circle-fill me-2 text-success"></i>
+                                    @(Model?.Estado == true ? "Activo" : "Inactivo")
+                                </label>
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Estado, "", new { @class = "text-danger mt-1" })
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-grid d-md-flex gap-3">
+                            <button type="submit" class="btn btn-warning btn-rounded-lg flex-fill">
+                                Actualizar
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-rounded-lg flex-fill">
+                                Cancelar
+                            </a>
+                        </div>
+                    }
+
+                </div>
+
+                <div class="card-footer bg-light text-center py-3 border-0">
+                    <small class="text-muted">© 2025 Mascotify - Perú</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const switchInput = document.getElementById('estadoSwitch');
+            const label = document.getElementById('estadoLabel');
+
+            function updateLabel() {
+                if (switchInput.checked) {
+                    label.innerHTML = '<i class="bi bi-check-circle-fill me-2 text-success"></i> Activo';
+                } else {
+                    label.innerHTML = '<i class="bi bi-x-circle-fill me-2 text-danger"></i> Inactivo';
+                }
+            }
+
+            updateLabel();
+            switchInput.addEventListener('change', updateLabel);
+        });
+    </script>
+}

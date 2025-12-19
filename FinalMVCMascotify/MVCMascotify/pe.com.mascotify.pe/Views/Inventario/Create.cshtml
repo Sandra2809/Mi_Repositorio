@@ -1,0 +1,59 @@
+﻿@model pe.com.mascotify.pe.Models.Inventario
+
+@{
+    ViewBag.Title = "Registrar Inventario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-gradient-primary text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">Registrar en Inventario</h3>
+                </div>
+
+                <div class="card-body p-5">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Producto</label>
+                            @Html.DropDownList("IdProducto", null, "Seleccione un producto...", htmlAttributes: new { @class = "form-select form-select-lg" })
+                            @Html.ValidationMessageFor(model => model.IdProducto, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-success">Stock Inicial</label>
+                                @Html.EditorFor(model => model.StockActual, new { htmlAttributes = new { @class = "form-control fw-bold", type = "number", min = "0" } })
+                                @Html.ValidationMessageFor(model => model.StockActual, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-danger">Stock Mínimo (Alerta)</label>
+                                @Html.EditorFor(model => model.StockMinimo, new { htmlAttributes = new { @class = "form-control", type = "number", min = "0" } })
+                                @Html.ValidationMessageFor(model => model.StockMinimo, "", new { @class = "text-danger small" })
+                                <div class="form-text small">Nivel para activar alerta de reposición.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Ubicación Física</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-geo-alt"></i></span>
+                                @Html.EditorFor(model => model.UbicacionPasillo, new { htmlAttributes = new { @class = "form-control", placeholder = "Ej: Pasillo 4, Estante B" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.UbicacionPasillo, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="d-grid gap-2 mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">Guardar Registro</button>
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary rounded-pill">Cancelar</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

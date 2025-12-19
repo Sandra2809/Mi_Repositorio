@@ -1,0 +1,65 @@
+﻿@model pe.com.mascotify.pe.Models.MovimientoInventario
+
+@{
+    ViewBag.Title = "Registrar Movimiento";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">Registrar Entrada/Salida</h3>
+                </div>
+                <div class="card-body p-5">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Responsable</label>
+                            @Html.DropDownList("IdEmpleado", (IEnumerable<SelectListItem>)ViewBag.IdEmpleado, "Seleccione empleado...", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(model => model.IdEmpleado, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Producto Afectado</label>
+                            @Html.DropDownList("IdProducto", (IEnumerable<SelectListItem>)ViewBag.IdProducto, "Seleccione producto...", new { @class = "form-select form-select-lg" })
+                            @Html.ValidationMessageFor(model => model.IdProducto, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <label class="form-label fw-bold">Acción</label>
+                                <select class="form-select" name="TipoMovimiento" id="TipoMovimiento">
+                                    <option value="Entrada">📥 Entrada (Compra)</option>
+                                    <option value="Salida">📤 Salida (Ajuste)</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-bold">Cantidad</label>
+                                @Html.EditorFor(model => model.Cantidad, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1" } })
+                                @Html.ValidationMessageFor(model => model.Cantidad, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Referencia / Motivo</label>
+                            @Html.EditorFor(model => model.Referencia, new { htmlAttributes = new { @class = "form-control", placeholder = "Ej: Factura F001-234, Merma por caducidad..." } })
+                            @Html.ValidationMessageFor(model => model.Referencia, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                                <i class="bi bi-save me-2"></i> Procesar Movimiento
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-link text-decoration-none text-muted mt-2">Cancelar</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

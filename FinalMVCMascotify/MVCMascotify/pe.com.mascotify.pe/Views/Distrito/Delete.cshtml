@@ -1,0 +1,54 @@
+﻿@model pe.com.mascotify.pe.Models.Distrito
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-danger text-white text-center py-4">
+                    <div class="mb-3">
+                        <i class="bi bi-exclamation-triangle-fill" style="font-size: 2.8rem;"></i>
+                    </div>
+                    <h3 class="mb-0 fw-bold">Desactivar Distrito</h3>
+                </div>
+
+                <div class="card-body p-5 text-center">
+
+                    <p class="fs-5 mb-4">
+                        ¿Estás seguro de que deseas <strong>desactivar</strong> el siguiente distrito?
+                    </p>
+
+                    <h4 class="fw-bold text-primary mb-4">
+                        @Html.DisplayFor(model => model.Nombre)
+                    </h4>
+
+                    <p class="text-muted mb-5">
+                        El distrito quedará oculto, pero podrás reactivarlo más adelante.
+                    </p>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="d-grid d-md-flex gap-3 justify-content-center">
+                            <button type="submit" class="btn btn-danger btn-rounded-lg px-5">
+                                Sí, desactivar
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-rounded-lg px-5">
+                                Cancelar
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                <div class="card-footer bg-light text-center py-3 border-0">
+                    <small class="text-muted">© 2025 Mascotify - Perú</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

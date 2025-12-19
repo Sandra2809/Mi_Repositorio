@@ -1,0 +1,87 @@
+﻿@model pe.com.mascotify.pe.Models.Cliente
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-danger text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> Eliminar Cliente
+                    </h3>
+                </div>
+
+                <div class="card-body p-5">
+
+                    <div class="text-center mb-5">
+                        <h4 class="fw-bold text-secondary">¿Estás seguro de realizar esta acción?</h4>
+                        <p class="text-muted">Se eliminará permanentemente al siguiente cliente:</p>
+                    </div>
+
+                    <div class="bg-light border rounded-3 p-4 mb-4">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-4 text-muted small text-uppercase fw-bold">Cliente</dt>
+                            <dd class="col-sm-8 fw-bold fs-5 text-dark">
+                                @Html.DisplayFor(model => model.nombre)
+                                @Html.DisplayFor(model => model.apellidoPaterno)
+                            </dd>
+
+                            <hr class="my-2 opacity-25">
+
+                            <dt class="col-sm-4 text-muted small text-uppercase fw-bold">Documento</dt>
+                            <dd class="col-sm-8">
+                                @Html.DisplayFor(model => model.TipoDocumento.Nombre):
+                                @Html.DisplayFor(model => model.numeroDocumento)
+                            </dd>
+
+                            <hr class="my-2 opacity-25">
+
+                            <dt class="col-sm-4 text-muted small text-uppercase fw-bold">Correo</dt>
+                            <dd class="col-sm-8">@Html.DisplayFor(model => model.correo)</dd>
+
+                            <hr class="my-2 opacity-25">
+
+                            <dt class="col-sm-4 text-muted small text-uppercase fw-bold">Estado Actual</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge @(Model.estado == true ? "bg-success" : "bg-secondary")">
+                                    @(Model.estado == true ? "Activo" : "Inactivo")
+                                </span>
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <div class="alert alert-warning d-flex align-items-center mb-4" role="alert">
+                        <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+                        <div class="small">
+                            Esta acción no se puede deshacer una vez confirmada.
+                        </div>
+                    </div>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="d-grid d-md-flex gap-3 mt-4">
+                            <button type="submit" class="btn btn-danger btn-lg flex-fill rounded-pill fw-bold">
+                                <i class="bi bi-trash3-fill me-2"></i> Confirmar Eliminación
+                            </button>
+
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-lg flex-fill rounded-pill fw-bold">
+                                <i class="bi bi-x-lg me-2"></i> Cancelar
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                <div class="card-footer bg-white border-top-0 text-center py-3">
+                    <small class="text-muted fst-italic">Sistema Mascotify v1.0</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

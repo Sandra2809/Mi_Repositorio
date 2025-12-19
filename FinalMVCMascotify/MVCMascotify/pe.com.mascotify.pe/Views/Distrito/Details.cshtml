@@ -1,0 +1,43 @@
+﻿@model pe.com.mascotify.pe.Models.Distrito
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-gradient-primary text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">Detalles de Distrito</h3>
+                </div>
+                <div class="card-body p-5">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 fw-bold">Nombre</dt>
+                        <dd class="col-sm-8 fs-4 fw-bold text-primary">@Html.DisplayFor(model => model.Nombre)</dd>
+                        <dt class="col-sm-4 fw-bold">Estado</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge @(Model.Estado ? "bg-success" : "bg-secondary") px-3 py-2">
+                                @(Model.Estado ? "Activo" : "Inactivo")
+                            </span>
+                        </dd>
+                    </dl>
+                    <hr class="my-5">
+                    <div class="d-grid d-md-flex gap-3">
+                        <a href="@Url.Action("Edit", new { id = Model.Codigo })"
+                           class="btn btn-warning btn-rounded-lg flex-fill">
+                            Editar
+                        </a>
+                        <a href="@Url.Action("Index")"
+                           class="btn btn-outline-secondary btn-rounded-lg flex-fill">
+                            Volver
+                        </a>
+                    </div>
+                </div>
+                <div class="card-footer bg-light text-center py-3 border-0">
+                    <small class="text-muted">© 2025 Mascotify - Perú</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

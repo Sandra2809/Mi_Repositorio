@@ -1,0 +1,139 @@
+﻿/* ============================================= */
+/*  site.css - Estilos personalizados para Mascotify */
+/*  Versión limpia y organizada - Diciembre 2025 */
+/* ============================================= */
+
+/* ============== GRADIENTES ============== */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
+}
+
+.bg-gradient-danger {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%) !important;
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #27ae60 0%, #219653 100%) !important;
+}
+
+/* ============== TARJETAS ============== */
+.card-elegant {
+    border: none;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15) !important;
+    transition: all 0.3s ease;
+}
+
+    .card-elegant:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.25) !important;
+    }
+
+/* ============== BOTONES REDONDEADOS GRANDES ============== */
+.btn-rounded-lg {
+    border-radius: 50px !important;
+    padding: 0.75rem 2rem !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+    .btn-rounded-lg:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+/* ============== COLORES PERSONALIZADOS PARA BOTONES ============== */
+.btn-custom-primary {
+    background-color: #1ABC9C !important;
+    border-color: #1ABC9C !important;
+    color: white !important;
+}
+
+    .btn-custom-primary:hover {
+        background-color: #16A085 !important;
+    }
+
+.btn-custom-orange {
+    background-color: #F1C40F !important;
+    border-color: #F1C40F !important;
+    color: white !important;
+}
+
+    .btn-custom-orange:hover {
+        background-color: #e67e22 !important;
+    }
+
+.btn-custom-red {
+    background-color: #e74c3c !important;
+    border-color: #e74c3c !important;
+    color: white !important;
+}
+
+    .btn-custom-red:hover {
+        background-color: #c0392b !important;
+    }
+
+.btn-custom-green {
+    background-color: #27ae60 !important;
+    border-color: #27ae60 !important;
+    color: white !important;
+}
+
+    .btn-custom-green:hover {
+        background-color: #219653 !important;
+    }
+
+/* ============== BOTONES DE ACCIÓN CUADRADOS (Iconos en tablas) ============== */
+.btn-group .btn {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    margin: 0 4px !important; /* Espacio entre botones */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem !important;
+    color: white !important;
+    border-radius: 0.375rem !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: all 0.25s ease !important;
+}
+
+    .btn-group .btn:hover {
+        transform: translateY(-4px) !important;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3) !important;
+    }
+
+/* ============== EFECTOS EN TABLAS ============== */
+.table-hover tbody tr:hover {
+    background-color: rgba(40, 167, 69, 0.05) !important; /* Verde sutil de mascota */
+}
+
+/* ============== SWITCH GRANDE Y ELEGANTE (para Estado en Create/Edit) ============== */
+.form-switch-lg .form-check-input {
+    height: 2.5rem !important;
+    width: 5rem !important;
+    border-radius: 2.5rem !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+    background-size: 60%;
+}
+
+    .form-switch-lg .form-check-input:checked {
+        background-color: #27ae60 !important;
+        border-color: #27ae60 !important;
+    }
+
+    .form-switch-lg .form-check-input:focus {
+        box-shadow: 0 0 0 0.25rem rgba(39, 174, 96, 0.25) !important;
+    }
+
+/* ============== COLORES DE TEXTO AUXILIARES (si los usas en el futuro) ============== */
+.text-muted-dark {
+    color: #4a5568 !important;
+}
+
+.text-dark-gray {
+    color: #2d3748 !important;
+}

@@ -1,0 +1,135 @@
+﻿@model pe.com.mascotify.pe.Models.Cliente
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-gradient-primary text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">Crear Nuevo Cliente</h3>
+                </div>
+
+                <div class="card-body p-5">
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <h5 class="text-muted mb-3 fs-6 text-uppercase fw-bold ls-1">Información Personal</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">Nombre</label>
+                                @Html.EditorFor(model => model.nombre, new { htmlAttributes = new { @class = "form-control", placeholder = "Nombres completos" } })
+                                @Html.ValidationMessageFor(model => model.nombre, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Apellido Paterno</label>
+                                @Html.EditorFor(model => model.apellidoPaterno, new { htmlAttributes = new { @class = "form-control", placeholder = "Apellido Paterno" } })
+                                @Html.ValidationMessageFor(model => model.apellidoPaterno, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Apellido Materno</label>
+                                @Html.EditorFor(model => model.apellidoMaterno, new { htmlAttributes = new { @class = "form-control", placeholder = "Apellido Materno" } })
+                                @Html.ValidationMessageFor(model => model.apellidoMaterno, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Tipo de documento</label>
+                                @Html.DropDownList("IdTipoDocumento", null, "Seleccione...", htmlAttributes: new { @class = "form-select" })
+                                @Html.ValidationMessageFor(model => model.IdTipoDocumento, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Número de Documento</label>
+                                @Html.EditorFor(model => model.numeroDocumento, new { htmlAttributes = new { @class = "form-control", placeholder = "DNI / CE / RUC" } })
+                                @Html.ValidationMessageFor(model => model.numeroDocumento, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <hr class="my-4 text-muted opacity-25">
+
+                        <h5 class="text-muted mb-3 fs-6 text-uppercase fw-bold ls-1">Contacto y Ubicación</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">Correo Electrónico</label>
+                                @Html.EditorFor(model => model.correo, new { htmlAttributes = new { @class = "form-control", placeholder = "ejemplo@correo.com" } })
+                                @Html.ValidationMessageFor(model => model.correo, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Celular</label>
+                                @Html.EditorFor(model => model.celular, new { htmlAttributes = new { @class = "form-control", placeholder = "999 999 999" } })
+                                @Html.ValidationMessageFor(model => model.celular, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Teléfono Fijo</label>
+                                @Html.EditorFor(model => model.telefono, new { htmlAttributes = new { @class = "form-control", placeholder = "(01) 000 0000" } })
+                                @Html.ValidationMessageFor(model => model.telefono, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-8">
+                                <label class="form-label fw-bold">Dirección</label>
+                                @Html.EditorFor(model => model.direccion, new { htmlAttributes = new { @class = "form-control", placeholder = "Av. Principal 123" } })
+                                @Html.ValidationMessageFor(model => model.direccion, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Distrito</label>
+                                @Html.DropDownList("IdDistrito", null, "Elegir...", htmlAttributes: new { @class = "form-select" })
+                                @Html.ValidationMessageFor(model => model.IdDistrito, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <div class="bg-light p-3 rounded-3 mb-4 border">
+                            <div class="form-check form-switch form-switch-lg d-flex align-items-center justify-content-between">
+                                <label class="form-label fw-bold mb-0">Estado del Cliente</label>
+                                <div class="d-flex align-items-center">
+                                    @Html.CheckBoxFor(model => model.estado, new { @class = "form-check-input me-3", id = "estadoSwitch", style = "cursor: pointer;" })
+                                    <label class="form-check-label fw-bold" for="estadoSwitch" id="estadoLabel" style="width: 85px;">
+                                        @(Model?.estado == true ? "Activo" : "Inactivo")
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid d-md-flex gap-2 justify-content-md-end mt-5">
+                            <a href="@Url.Action("Index")" class="btn btn-light border px-4">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary bg-gradient-primary px-5">
+                                <i class="bi bi-save me-2"></i> Guardar Cliente
+                            </button>
+                        </div>
+                    }
+                </div>
+
+                <div class="card-footer bg-white border-top-0 text-center py-3">
+                    <small class="text-muted fst-italic">Sistema Mascotify v1.0</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const switchInput = document.getElementById('estadoSwitch');
+            const label = document.getElementById('estadoLabel');
+
+            function updateLabel() {
+                if (switchInput.checked) {
+                    label.innerHTML = '<span class="text-success"><i class="bi bi-check-circle-fill"></i> Activo</span>';
+                } else {
+                    label.innerHTML = '<span class="text-secondary"><i class="bi bi-circle"></i> Inactivo</span>';
+                }
+            }
+            updateLabel();
+            switchInput.addEventListener('change', updateLabel);
+        });
+    </script>
+}

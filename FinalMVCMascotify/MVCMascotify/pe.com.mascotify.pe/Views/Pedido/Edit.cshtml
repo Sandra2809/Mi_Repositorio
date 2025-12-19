@@ -1,0 +1,95 @@
+﻿@model pe.com.mascotify.pe.Models.Pedido
+
+@{
+    ViewBag.Title = "Gestionar Pedido";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-warning bg-opacity-75 text-dark text-center py-4">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="bi bi-pencil-square me-2"></i> Gestionar Pedido
+                    </h3>
+                </div>
+
+                <div class="card-body p-5">
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.Codigo)
+
+                        <div class="bg-light p-4 rounded-3 border mb-4">
+                            <h6 class="text-uppercase text-muted fw-bold small mb-3">
+                                <i class="bi bi-info-circle-fill me-2"></i>Información del Pedido
+                            </h6>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted">N° Pedido Web</label>
+                                    <input type="text" class="form-control fw-bold" value="@Model.NumeroPedidoWeb" disabled readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted">Fecha</label>
+                                    <input type="text" class="form-control" value="@Model.FechaPedido.ToString("dd/MM/yyyy HH:mm")" disabled readonly>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label small text-muted">Cliente</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="bi bi-person"></i></span>
+                                        <input type="text" class="form-control" value="@Model.Cliente.nombre @Model.Cliente.apellidoPaterno" disabled readonly>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label small text-muted">Total de la Venta</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-success text-white border-success">S/.</span>
+                                        <input type="text" class="form-control fw-bold text-success border-success" value="@Model.Total.ToString("N2")" disabled readonly>
+                                    </div>
+                                    <small class="text-muted fst-italic">* El monto y los productos no son editables para mantener la integridad de caja.</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4 text-muted opacity-25">
+
+                        <h5 class="text-dark mb-3 fw-bold">
+                            <i class="bi bi-sliders me-2"></i>Datos Modificables
+                        </h5>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Estado del Pedido</label>
+                                @Html.DropDownList("Estado", null, htmlAttributes: new { @class = "form-select form-select-lg" })
+                                @Html.ValidationMessageFor(model => model.Estado, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Método de Pago</label>
+                                @Html.DropDownList("MetodoPago", null, htmlAttributes: new { @class = "form-select form-select-lg" })
+                                @Html.ValidationMessageFor(model => model.MetodoPago, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <div class="d-grid d-md-flex gap-3 mt-5">
+                            <button type="submit" class="btn btn-warning btn-lg flex-fill shadow-sm text-dark fw-bold">
+                                <i class="bi bi-save me-2"></i> Actualizar Pedido
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-lg flex-fill">
+                                <i class="bi bi-arrow-left me-2"></i> Cancelar
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                <div class="card-footer bg-light text-center py-3 border-0">
+                    <small class="text-muted">Sistema Mascotify - Gestión Administrativa</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

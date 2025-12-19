@@ -1,0 +1,102 @@
+﻿@model pe.com.mascotify.pe.Models.Cliente
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-gradient-primary text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">Ficha de Cliente</h3>
+                </div>
+
+                <div class="card-body p-5">
+
+                    <h5 class="text-primary mb-3 text-uppercase fw-bold ls-1 small">
+                        <i class="bi bi-person-badge me-2"></i>Información Personal
+                    </h5>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">Nombre Completo</dt>
+                        <dd class="col-sm-8 fw-bold fs-5 text-dark">
+                            @Html.DisplayFor(model => model.nombre)
+                            @Html.DisplayFor(model => model.apellidoPaterno)
+                            @Html.DisplayFor(model => model.apellidoMaterno)
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted">Documento Identidad</dt>
+                        <dd class="col-sm-8">
+                            <span class="fw-bold">@Html.DisplayFor(model => model.TipoDocumento.Nombre):</span>
+                            @Html.DisplayFor(model => model.numeroDocumento)
+                        </dd>
+                    </dl>
+
+                    <hr class="my-4 text-muted opacity-25">
+
+                    <h5 class="text-primary mb-3 text-uppercase fw-bold ls-1 small">
+                        <i class="bi bi-envelope-paper me-2"></i>Contacto
+                    </h5>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">Correo Electrónico</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.correo)</dd>
+
+                        <dt class="col-sm-4 text-muted">Teléfonos</dt>
+                        <dd class="col-sm-8">
+                            <div class="d-flex flex-column">
+                                <span><i class="bi bi-phone me-2 text-muted"></i> Cel: @Html.DisplayFor(model => model.celular)</span>
+                                <span><i class="bi bi-telephone me-2 text-muted"></i> Fijo: @Html.DisplayFor(model => model.telefono)</span>
+                            </div>
+                        </dd>
+                    </dl>
+
+                    <hr class="my-4 text-muted opacity-25">
+
+                    <h5 class="text-primary mb-3 text-uppercase fw-bold ls-1 small">
+                        <i class="bi bi-geo-alt me-2"></i>Ubicación
+                    </h5>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">Dirección</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.direccion)</dd>
+
+                        <dt class="col-sm-4 text-muted">Distrito</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Distrito.Nombre)</dd>
+                    </dl>
+
+                    <hr class="my-4 text-muted opacity-25">
+
+                    <div class="row align-items-center bg-light p-3 rounded-3 mx-0">
+                        <div class="col-sm-4 fw-bold text-dark">Estado de cuenta</div>
+                        <div class="col-sm-8">
+                            <span class="badge @(Model.estado == true ? "bg-success" : "bg-secondary") px-3 py-2 rounded-pill">
+                                <i class="bi @(Model.estado == true ? "bi-check-circle-fill" : "bi-x-circle-fill") me-1"></i>
+                                @(Model.estado == true ? "Activo" : "Inactivo")
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid d-md-flex gap-3 mt-5">
+                        <a href="@Url.Action("Edit", new { id = Model.codigo })"
+                           class="btn btn-warning text-dark fw-bold flex-fill btn-rounded-lg">
+                            <i class="bi bi-pencil-square me-2"></i> Editar Cliente
+                        </a>
+                        <a href="@Url.Action("Index")"
+                           class="btn btn-outline-secondary flex-fill btn-rounded-lg">
+                            <i class="bi bi-arrow-left me-2"></i> Volver al Listado
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-light text-center py-3 border-0">
+                    <small class="text-muted">© 2025 Mascotify - Perú</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

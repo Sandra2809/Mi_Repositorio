@@ -1,0 +1,55 @@
+﻿@model pe.com.mascotify.pe.Models.Inventario
+
+@{
+    ViewBag.Title = "Detalle de Inventario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-gradient-primary text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">Ficha de Inventario</h3>
+                </div>
+                <div class="card-body p-5">
+
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold text-dark">@Html.DisplayFor(model => model.Producto.Nombre)</h2>
+                        <span class="badge bg-light text-dark border">@Html.DisplayFor(model => model.UbicacionPasillo)</span>
+                    </div>
+
+                    <div class="row mb-5">
+                        <div class="col-6 text-center border-end">
+                            <div class="display-4 fw-bold text-success">@Html.DisplayFor(model => model.StockActual)</div>
+                            <small class="text-uppercase text-muted fw-bold">Unidades Disponibles</small>
+                        </div>
+                        <div class="col-6 text-center">
+                            <div class="display-4 fw-bold text-secondary">@Html.DisplayFor(model => model.StockMinimo)</div>
+                            <small class="text-uppercase text-muted fw-bold">Punto de Reposición</small>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        @{
+                            var porcentaje = (Model.StockMinimo > 0) ? (Model.StockActual * 100 / (Model.StockMinimo * 2)) : 100;
+                            if (porcentaje > 100) { porcentaje = 100; }
+                            var colorBarra = (Model.StockActual <= Model.StockMinimo) ? "bg-danger" : "bg-success";
+                        }
+                        <label class="small text-muted mb-1">Nivel de Inventario</label>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar @colorBarra" role="progressbar" style="width: @porcentaje%" aria-valuenow="@porcentaje" aria-valuemin="0" aria-valuemax="100">
+                                @(Model.StockActual <= Model.StockMinimo ? "CRÍTICO" : "ÓPTIMO")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid d-md-flex gap-3 mt-5">
+                        <a href="@Url.Action("Edit", new { id = Model.Codigo })" class="btn btn-warning flex-fill rounded-pill fw-bold">Editar</a>
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary flex-fill rounded-pill">Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

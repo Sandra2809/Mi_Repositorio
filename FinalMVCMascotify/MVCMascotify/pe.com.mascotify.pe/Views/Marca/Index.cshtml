@@ -1,0 +1,96 @@
+﻿@model IEnumerable<pe.com.mascotify.pe.Models.Marca>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-gradient-primary text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">Gestión de Marcas</h3>
+                </div>
+
+                <div class="card-body p-5">
+
+                    <!-- Botón Crear Nuevo -->
+                    <div class="text-end mb-4">
+                        <a href="@Url.Action("Create")" class="btn btn-success rounded-pill px-5 py-3 shadow fw-bold">
+                            <i class="bi bi-plus-circle me-2"></i> Crear Nuevo
+                        </a>
+                    </div>
+
+                    <!-- Tabla -->
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th class="text-center">Estado</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="fw-medium">@item.Nombre</td>
+                                        <td class="text-center">
+                                            <span class="badge @(item.Estado ? "bg-success" : "bg-secondary") px-3 py-2">
+                                                @(item.Estado ? "Activo" : "Inactivo")
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group" role="group">
+                                                <a href="@Url.Action("Edit", new { id = item.Codigo })"
+                                                   class="btn btn-custom-orange" title="Editar">
+                                                    <i class="bi bi-pencil-fill"></i>
+                                                </a>
+                                                <a href="@Url.Action("Details", new { id = item.Codigo })"
+                                                   class="btn btn-custom-primary" title="Detalles">
+                                                    <i class="bi bi-eye-fill"></i>
+                                                </a>
+
+                                                @if (item.Estado)
+                                                {
+                                                    <!-- Solo se muestra si está ACTIVO → botón Eliminar (rojo) -->
+                                                    <a href="@Url.Action("Delete", new { id = item.Codigo })"
+                                                       class="btn btn-custom-red" title="Desactivar">
+                                                        <i class="bi bi-trash-fill"></i>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <!-- Solo se muestra si está INACTIVO → botón Habilitar (verde) -->
+                                                    <a href="@Url.Action("Enable", new { id = item.Codigo })"
+                                                       class="btn btn-custom-green" title="Reactivar">
+                                                        <i class="bi bi-check-circle-fill"></i>
+                                                    </a>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        @if (!Model.Any())
+                        {
+                            <div class="text-center py-5 text-muted">
+                                <p class="fs-5">No hay marcas registradas aún</p>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+
+                <!-- Footer de la tarjeta -->
+                <div class="card-footer bg-light text-center py-3 border-0">
+                    <small class="text-muted">© 2025 Mascotify - Perú</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

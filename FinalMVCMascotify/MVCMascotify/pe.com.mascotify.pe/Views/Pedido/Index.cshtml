@@ -1,0 +1,166 @@
+﻿@model IEnumerable<pe.com.mascotify.pe.Models.Pedido>
+
+@{
+    ViewBag.Title = "Historial de Ventas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-5">
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+        <div class="card-header bg-gradient-primary text-white py-4 d-flex justify-content-between align-items-center px-4">
+            <h3 class="mb-0 fw-bold">
+                <i class="bi bi-cart-check-fill me-2"></i> Historial de Ventas
+            </h3>
+            <a href="@Url.Action("Create")" class="btn btn-light text-primary fw-bold rounded-pill px-4 shadow-sm">
+                <i class="bi bi-plus-lg me-2"></i> Nueva Venta
+            </a>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4 py-3 text-uppercase text-muted small fw-bold">N° Pedido</th>
+                            <th class="py-3 text-uppercase text-muted small fw-bold">Cliente</th>
+                            <th class="py-3 text-uppercase text-muted small fw-bold">Fecha</th>
+                            <th class="py-3 text-uppercase text-muted small fw-bold">Método Pago</th>
+                            <th class="py-3 text-uppercase text-muted small fw-bold text-end">Total Venta</th>
+                            <th class="py-3 text-uppercase text-muted small fw-bold text-center">Estado</th>
+                            <th class="pe-4 py-3 text-uppercase text-muted small fw-bold text-end">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.OrderByDescending(x => x.FechaPedido))
+                        {
+                            <tr>
+                                <td class="ps-4 py-3">
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-bold text-dark font-monospace">@Html.DisplayFor(modelItem => item.NumeroPedidoWeb)</span>
+                                        <small class="text-muted">Canal: @item.CanalVenta</small>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-info bg-opacity-10 text-info d-flex align-items-center justify-content-center me-3"
+                                             style="width: 40px; height: 40px;">
+                                            <i class="bi bi-person-fill fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-dark">
+                                                @Html.DisplayFor(modelItem => item.Cliente.nombre) @Html.DisplayFor(modelItem => item.Cliente.apellidoPaterno)
+                                            </div>
+                                            <small class="text-muted" style="font-size: 0.75rem;">
+                                                DNI: @Html.DisplayFor(modelItem => item.Cliente.numeroDocumento)
+                                            </small>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="d-flex align-items-center text-muted">
+                                        <i class="bi bi-calendar-event me-2"></i>
+                                        <span>@item.FechaPedido.ToString("dd/MM/yyyy")</span>
+                                    </div>
+                                    <small class="text-muted ms-4">@item.FechaPedido.ToString("HH:mm tt")</small>
+                                </td>
+
+                                <td>
+                                    @if (item.MetodoPago == "Yape" || item.MetodoPago == "Plin")
+                                    {
+                                        <span class="badge bg-purple bg-opacity-10 text-purple border border-purple border-opacity-10 rounded-pill" style="color: #6f42c1; background-color: #e2d9f3;">
+                                            <i class="bi bi-phone me-1"></i> @item.MetodoPago
+                                        </span>
+                                    }
+                                    else if (item.MetodoPago == "Tarjeta")
+                                    {
+                                        <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-10 rounded-pill">
+                                            <i class="bi bi-credit-card me-1"></i> @item.MetodoPago
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-10 rounded-pill">
+                                            <i class="bi bi-cash-coin me-1"></i> @item.MetodoPago
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-end">
+                                    <span class="fw-bold text-success fs-6">S/. @item.Total.ToString("N2")</span>
+                                </td>
+
+                                <td class="text-center">
+                                    @if (item.Estado == "Completado" || item.Estado == "Entregado")
+                                    {
+                                        <span class="badge bg-success text-white rounded-pill px-3">
+                                            <i class="bi bi-check-circle-fill me-1"></i> @item.Estado
+                                        </span>
+                                    }
+                                    else if (item.Estado == "Pendiente")
+                                    {
+                                        <span class="badge bg-warning text-dark rounded-pill px-3">
+                                            <i class="bi bi-clock-history me-1"></i> @item.Estado
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger text-white rounded-pill px-3">
+                                            <i class="bi bi-x-circle-fill me-1"></i> @item.Estado
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a href="@Url.Action("Edit", new { id = item.Codigo })"
+                                           class="btn btn-custom-orange" title="Editar">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </a>
+                                        <a href="@Url.Action("Details", new { id = item.Codigo })"
+                                           class="btn btn-custom-primary" title="Detalles">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                @if (!Model.Any())
+                {
+                    <div class="text-center py-5">
+                        <div class="mb-3">
+                            <i class="bi bi-receipt text-muted display-1 opacity-25"></i>
+                        </div>
+                        <h5 class="text-muted fw-bold">No hay ventas registradas</h5>
+                        <p class="text-muted mb-4">Comienza registrando la primera venta del día.</p>
+                        <a href="@Url.Action("Create")" class="btn btn-primary rounded-pill px-4">
+                            <i class="bi bi-plus-lg me-2"></i> Crear Venta
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card-footer bg-light text-center py-2 border-top">
+            <small class="text-muted">
+                Total acumulado en vista: <strong>S/. @Model.Sum(x => x.Total).ToString("N2")</strong>
+            </small>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Inicializar tooltips de Bootstrap
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    </script>
+}
